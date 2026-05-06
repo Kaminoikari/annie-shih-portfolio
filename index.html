@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Annie Shih — PM · Marketing · BD</title>
+<meta name="description" content="Portfolio of Annie Shih — Product Manager, Marketer & Business Development student turning ideas into measurable outcomes." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,200..900,0..100,0..1;1,9..144,200..900,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --cream: #ede4d3;
+    --cream-soft: #f3ecdd;
+    --paper: #efe7d6;
+    --ink: #1a1714;
+    --ink-soft: #45403a;
+    --rule: #c8bea9;
+
+    --terra: #c14d2b;     /* IgniteX */
+    --moss: #354b32;      /* ITSeed */
+    --gold: #c08e2c;      /* Seed Talent */
+    --plum: #4d1d3f;      /* FJU Forum */
+    --cobalt: #1d3270;    /* Onyx */
+
+    --serif: "Fraunces", "Iowan Old Style", "Times New Roman", serif;
+    --sans: "Instrument Sans", "Helvetica Neue", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --max: 1480px;
+    --pad: clamp(20px, 4vw, 56px);
+
+    --easing: cubic-bezier(.2,.8,.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--cream);
+    overflow-x: hidden;
+    line-height: 1.5;
+    font-size: 16px;
+    cursor: none;
+  }
+  @media (max-width: 760px) { body { cursor: auto; } }
+
+  ::selection { background: var(--ink); color: var(--cream); }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  button { font: inherit; }
+
+  /* ---------- Grain overlay ---------- */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ---------- Cursor ---------- */
+  .cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--ink);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width .35s var(--easing), height .35s var(--easing), background .25s var(--easing), border .25s var(--easing), opacity .2s;
+    mix-blend-mode: difference;
+  }
+  .cursor.is-hover {
+    width: 70px; height: 70px;
+    background: transparent;
+    border: 1px solid var(--cream);
+  }
+  .cursor.is-text { width: 4px; height: 28px; border-radius: 2px; }
+  @media (max-width: 760px) { .cursor { display: none; } }
+
+  /* ---------- Layout helpers ---------- */
+  .wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--pad); }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 22px var(--pad);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: difference;
+    color: #efe7d6;
+  }
+  .nav__brand {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav__brand .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4ecb71;
+    box-shadow: 0 0 8px #4ecb71;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+  .nav__menu {
+    display: flex;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .nav__menu a {
+    position: relative;
+    padding: 4px 0;
+  }
+  .nav__menu a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .4s var(--easing);
+  }
+  .nav__menu a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav__time {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  @media (max-width: 760px) {
+    .nav__menu, .nav__time { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    padding: 140px var(--pad) 80px;
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+  }
+  .hero__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6vh;
+    align-content: center;
+  }
+  .hero__intro {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    color: var(--ink-soft);
+  }
+  .hero__intro .line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    max-width: 220px;
+  }
+  .hero__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(82px, 17.5vw, 290px);
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    margin: 0;
+    font-variation-settings: "SOFT" 50, "WONK" 1, "opsz" 144;
+  }
+  .hero__name .word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .hero__name .reveal {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise 1.1s var(--easing) forwards;
+  }
+  .hero__name .word:nth-child(2) .reveal { animation-delay: .12s; }
+  @keyframes rise { to { transform: translateY(0); } }
+
+  .hero__name .amp {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--terra);
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  }
+
+  .hero__roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    opacity: 0;
+    animation: fadeUp .9s var(--easing) .9s forwards;
+  }
+  .role-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+  }
+  .role-tag.is-filled {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero__bottom {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 64px;
+    align-items: end;
+    padding-top: 80px;
+  }
+  .hero__lede {
+    font-family: var(--serif);
+    font-size: clamp(20px, 1.6vw, 26px);
+    line-height: 1.4;
+    font-weight: 300;
+    max-width: 56ch;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 1s var(--easing) 1.2s forwards;
+    font-variation-settings: "opsz" 36;
+  }
+  .hero__lede em {
+    font-style: italic;
+    font-variation-settings: "opsz" 36, "SOFT" 100;
+  }
+  .hero__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 32px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0;
+    animation: fadeUp 1s var(--easing) 1.4s forwards;
+  }
+  .hero__meta .lbl {
+    display: block;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+  .hero__meta .val {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 36, "SOFT" 80;
+  }
+  .hero__scroll {
+    position: absolute;
+    bottom: 28px;
+    right: var(--pad);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 1s var(--easing) 1.6s forwards;
+  }
+  .hero__scroll .arr {
+    width: 36px; height: 1px;
+    background: currentColor;
+    position: relative;
+  }
+  .hero__scroll .arr::after {
+    content: ""; position: absolute;
+    right: 0; top: -3px;
+    width: 7px; height: 7px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(-45deg);
+  }
+
+  @media (max-width: 760px) {
+    .hero__bottom { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; }
+    .hero__meta { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 22px 0;
+    overflow: hidden;
+    background: var(--cream);
+  }
+  .marquee__track {
+    display: flex;
+    gap: 56px;
+    width: max-content;
+    animation: scroll-x 40s linear infinite;
+  }
+  .marquee__item {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 1;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    color: var(--ink);
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+  }
+  .marquee__item .star {
+    font-style: normal;
+    color: var(--terra);
+    font-family: var(--sans);
+    transform: translateY(-4px);
+  }
+  @keyframes scroll-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- About ---------- */
+  .about {
+    padding: 160px var(--pad) 160px;
+    position: relative;
+  }
+  .about__grid {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 200px 1fr 320px;
+    gap: 80px;
+  }
+  .about__label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    align-self: start;
+    padding-top: 14px;
+  }
+  .about__label::before {
+    content: "";
+    display: inline-block;
+    width: 36px;
+    height: 1px;
+    background: var(--ink);
+    vertical-align: middle;
+    margin-right: 12px;
+    transform: translateY(-2px);
+  }
+  .about__body {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 2.6vw, 44px);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 72, "SOFT" 50;
+  }
+  .about__body em {
+    font-style: italic;
+    color: var(--terra);
+    font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1;
+  }
+  .about__body .highlight {
+    background: linear-gradient(180deg, transparent 60%, rgba(193,77,43,.18) 60%);
+  }
+
+  .about__side {
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .stat {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .stat__num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 72, "SOFT" 80;
+  }
+  .stat__lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align: right;
+    max-width: 180px;
+  }
+
+  @media (max-width: 980px) {
+    .about__grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  /* ---------- Section header ---------- */
+  .sec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1px solid var(--rule);
+    padding: 24px var(--pad);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .sec-header span:last-child {
+    text-align: right;
+  }
+
+  /* ---------- Selected Work (horizontal scroll) ---------- */
+  .work {
+    height: 600vh;
+    position: relative;
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .work__sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .work__head {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px var(--pad);
+    border-top: 1px solid rgba(237, 228, 211, 0.18);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(237, 228, 211, 0.7);
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.18));
+    pointer-events: none;
+  }
+  .work__head .progress {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .work__head .progress .bar {
+    width: 80px;
+    height: 1px;
+    background: rgba(237, 228, 211, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .work__head .progress .bar i {
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.1s linear;
+  }
+  .work__viewport {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+  .work__track {
+    display: flex;
+    height: 100%;
+    will-change: transform;
+  }
+  .work__panel {
+    flex-shrink: 0;
+    width: 100vw;
+    height: 100%;
+    padding: 100px var(--pad) 88px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+    position: relative;
+    overflow: hidden;
+  }
+  .work__panel.intro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .work__panel.intro h3 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 200;
+    font-size: clamp(48px, 9vw, 160px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0;
+    font-variation-settings: "SOFT" 100, "opsz" 144, "WONK" 1;
+  }
+  .work__panel.intro h3 em {
+    color: var(--terra);
+  }
+  .work__panel.intro p {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.3;
+    margin-top: 28px;
+    color: rgba(237, 228, 211, 0.7);
+    max-width: 56ch;
+    margin-inline: auto;
+    font-style: italic;
+  }
+
+  .panel-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .work__panel--01 { background: var(--terra); color: #fff5e8; }
+  .work__panel--02 { background: var(--moss); color: #e6efd5; }
+  .work__panel--03 { background: var(--gold); color: #1a1714; }
+  .work__panel--04 { background: var(--plum); color: #f3d9e9; }
+  .work__panel--05 { background: var(--cobalt); color: #d9e2ff; }
+
+  .panel__num {
+    position: absolute;
+    top: 100px;
+    left: var(--pad);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .panel__year {
+    position: absolute;
+    top: 100px;
+    right: var(--pad);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .panel__main {
+    align-self: end;
+  }
+  .panel__client {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 14px;
+  }
+  .panel__title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(48px, 6.4vw, 116px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0;
+    font-variation-settings: "opsz" 144, "SOFT" 60;
+  }
+  .panel__title em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  .panel__role {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-top: 24px;
+    opacity: 0.7;
+  }
+  .panel__side {
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .panel__hero {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 200;
+    font-size: clamp(120px, 18vw, 320px);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    text-align: right;
+    font-variation-settings: "SOFT" 100, "opsz" 144, "WONK" 1;
+  }
+  .panel__hero .small {
+    font-size: 0.4em;
+    vertical-align: top;
+    margin-left: 8px;
+    opacity: 0.7;
+  }
+  .panel__hero-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    text-align: right;
+    margin-top: 8px;
+  }
+  .panel__story {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.45;
+    max-width: 50ch;
+    opacity: 0.92;
+    font-variation-settings: "opsz" 36;
+  }
+  .panel__metrics {
+    display: flex;
+    gap: 40px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .panel__metric {
+    border-top: 1px solid currentColor;
+    padding-top: 12px;
+    min-width: 140px;
+    flex: 1;
+    max-width: 200px;
+  }
+  .panel__metric strong {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 38px;
+    line-height: 1;
+    display: block;
+    font-variation-settings: "opsz" 72, "SOFT" 80;
+  }
+  .panel__metric span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 8px;
+    display: block;
+  }
+
+  @media (max-width: 980px) {
+    .work { height: auto; background: var(--ink); }
+    .work__sticky { position: relative; height: auto; }
+    .work__viewport { overflow: visible; }
+    .work__track { flex-direction: column; height: auto; transform: none !important; }
+    .work__panel { width: 100%; min-height: 90vh; grid-template-columns: 1fr; padding: 80px var(--pad); }
+    .panel__hero { font-size: 30vw; text-align: left; }
+    .panel__hero-label { text-align: left; }
+  }
+
+  /* ---------- Experience ---------- */
+  .experience {
+    padding: 160px var(--pad);
+    background: var(--cream);
+  }
+  .experience__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .experience__title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(48px, 7vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0 0 80px;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  .experience__title em {
+    font-style: italic;
+    color: var(--terra);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  .exp-list { list-style: none; margin: 0; padding: 0; }
+  .exp-row {
+    display: grid;
+    grid-template-columns: 80px 100px 1fr 1fr 80px;
+    gap: 32px;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+    transition: padding 0.4s var(--easing);
+    position: relative;
+    cursor: none;
+  }
+  .exp-row:last-child { border-bottom: 1px solid var(--rule); }
+  .exp-row:hover { padding-left: 16px; padding-right: 16px; }
+  .exp-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform .5s var(--easing);
+    z-index: 0;
+  }
+  .exp-row:hover::before {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  .exp-row:hover > * { color: var(--cream); position: relative; z-index: 1; }
+  .exp-row:hover .exp-arrow { color: var(--terra); }
+
+  .exp-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--ink-soft);
+  }
+  .exp-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+  }
+  .exp-org {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2vw, 34px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 72, "SOFT" 50;
+  }
+  .exp-role {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(18px, 1.5vw, 24px);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--ink-soft);
+    font-variation-settings: "opsz" 36, "SOFT" 100;
+  }
+  .exp-arrow {
+    font-family: var(--mono);
+    font-size: 18px;
+    text-align: right;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 760px) {
+    .exp-row {
+      grid-template-columns: 60px 1fr 30px;
+      grid-template-areas:
+        "num org arrow"
+        "num role arrow"
+        "num year arrow";
+      gap: 8px 16px;
+      padding: 20px 0;
+    }
+    .exp-num { grid-area: num; }
+    .exp-org { grid-area: org; }
+    .exp-role { grid-area: role; }
+    .exp-year { grid-area: year; opacity: 0.6; }
+    .exp-arrow { grid-area: arrow; align-self: center; }
+  }
+
+  /* ---------- Skills/Toolkit ---------- */
+  .toolkit {
+    padding: 80px var(--pad) 160px;
+    background: var(--cream);
+  }
+  .toolkit__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 64px;
+  }
+  .tool-block h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--ink);
+    padding-top: 14px;
+    margin: 0 0 24px;
+  }
+  .tool-list {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tool-list li {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 300;
+    font-variation-settings: "opsz" 36, "SOFT" 50;
+  }
+  .tool-list li em {
+    font-style: italic;
+    color: var(--terra);
+    font-variation-settings: "opsz" 36, "SOFT" 100, "WONK" 1;
+  }
+  .award-card {
+    border: 1px solid var(--ink);
+    padding: 24px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--paper);
+  }
+  .award-card .ribbon {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+  .award-card .name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 300;
+    font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1;
+  }
+  .award-card .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: auto;
+  }
+
+  @media (max-width: 980px) {
+    .toolkit__inner { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  /* ---------- Education ---------- */
+  .edu {
+    padding: 0 var(--pad) 160px;
+    background: var(--cream);
+  }
+  .edu__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    border-top: 1px solid var(--ink);
+    padding-top: 40px;
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .edu__lbl {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-top: 8px;
+  }
+  .edu__main {
+    font-family: var(--serif);
+    font-size: clamp(28px, 2.4vw, 40px);
+    line-height: 1.2;
+    font-weight: 300;
+    font-variation-settings: "opsz" 72, "SOFT" 50;
+  }
+  .edu__main em {
+    font-style: italic;
+    color: var(--terra);
+    font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1;
+  }
+  .edu__year {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align: right;
+    padding-top: 12px;
+  }
+  @media (max-width: 760px) {
+    .edu__inner { grid-template-columns: 1fr; }
+    .edu__year { text-align: left; }
+  }
+
+  /* ---------- CTA / Footer ---------- */
+  .cta {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 160px var(--pad) 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    position: relative;
+  }
+  .cta__eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(237, 228, 211, 0.6);
+    margin-bottom: 32px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .cta__eyebrow .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4ecb71; box-shadow: 0 0 12px #4ecb71;
+  }
+  .cta__big {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 200;
+    font-size: clamp(56px, 11vw, 200px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin: 0 0 64px;
+    font-variation-settings: "SOFT" 100, "opsz" 144, "WONK" 1;
+  }
+  .cta__big a {
+    border-bottom: 2px solid var(--terra);
+    padding-bottom: 6px;
+    transition: color 0.4s var(--easing), border-color 0.4s var(--easing);
+  }
+  .cta__big a:hover {
+    color: var(--terra);
+  }
+  .cta__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    border-top: 1px solid rgba(237, 228, 211, 0.18);
+    padding-top: 36px;
+  }
+  .cta__col h5 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(237, 228, 211, 0.5);
+    margin: 0 0 12px;
+    font-weight: 500;
+  }
+  .cta__col p, .cta__col a {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.3;
+    margin: 0;
+    font-variation-settings: "opsz" 36;
+  }
+  .cta__col a:hover { color: var(--terra); }
+  .cta__bottom {
+    margin-top: 80px;
+    border-top: 1px solid rgba(237, 228, 211, 0.18);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(237, 228, 211, 0.5);
+  }
+  @media (max-width: 760px) {
+    .cta__grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .cta__bottom { flex-direction: column; gap: 12px; }
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .9s var(--easing), transform .9s var(--easing);
+  }
+  .reveal-up.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav class="nav">
+  <div class="nav__brand">
+    <span class="dot"></span>
+    <span>ANNIE&nbsp;SHIH&nbsp;·&nbsp;PORTFOLIO&nbsp;26</span>
+  </div>
+  <div class="nav__menu">
+    <a href="#about" data-link>About</a>
+    <a href="#work" data-link>Work</a>
+    <a href="#experience" data-link>Index</a>
+    <a href="#contact" data-link>Contact</a>
+  </div>
+  <div class="nav__time">
+    <span id="clock">— : —</span>
+    <span>· Taipei</span>
+  </div>
+</nav>
+
+<!-- ====================== HERO ====================== -->
+<header class="hero" id="hero">
+  <div class="hero__top">
+    <div class="hero__intro">
+      <span class="line"></span>
+      <span>Portfolio &nbsp;·&nbsp; 2026 Spring &nbsp;·&nbsp; New Taipei City</span>
+    </div>
+
+    <h1 class="hero__name">
+      <span class="word"><span class="reveal">annie</span></span><br/>
+      <span class="word"><span class="reveal">sh<span class="amp">i</span>h.</span></span>
+    </h1>
+
+    <div class="hero__roles" aria-label="Roles">
+      <span class="role-tag is-filled">Product Manager</span>
+      <span class="role-tag">Marketer</span>
+      <span class="role-tag">BD &amp; Growth</span>
+      <span class="role-tag">UX Researcher</span>
+    </div>
+  </div>
+
+  <div class="hero__bottom">
+    <p class="hero__lede">
+      A Business Administration student turning <em>fuzzy ideas</em> into measurable products. I work at the intersection of <em>data</em>, <em>user research</em> and <em>storytelling</em> — the messy middle where 0 becomes 1.
+    </p>
+    <div class="hero__meta">
+      <div>
+        <span class="lbl">Currently</span>
+        <span class="val">PM mentee @ XChange</span>
+      </div>
+      <div>
+        <span class="lbl">Based</span>
+        <span class="val">New Taipei, TW</span>
+      </div>
+      <div>
+        <span class="lbl">Studying</span>
+        <span class="val">FJU · Business Admin</span>
+      </div>
+      <div>
+        <span class="lbl">Status</span>
+        <span class="val">Open to Summer ’26</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll">
+    <span>Scroll to explore</span>
+    <span class="arr"></span>
+  </div>
+</header>
+
+<!-- ====================== MARQUEE ====================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <div class="marquee__item">
+      <span>Product Development</span>
+      <span class="star">✦</span>
+      <span>User Research</span>
+      <span class="star">✦</span>
+      <span>0&nbsp;→&nbsp;1</span>
+      <span class="star">✦</span>
+      <span>Market Validation</span>
+      <span class="star">✦</span>
+      <span>Brand Storytelling</span>
+      <span class="star">✦</span>
+      <span>Structured Problem Solving</span>
+      <span class="star">✦</span>
+    </div>
+    <div class="marquee__item">
+      <span>Product Development</span>
+      <span class="star">✦</span>
+      <span>User Research</span>
+      <span class="star">✦</span>
+      <span>0&nbsp;→&nbsp;1</span>
+      <span class="star">✦</span>
+      <span>Market Validation</span>
+      <span class="star">✦</span>
+      <span>Brand Storytelling</span>
+      <span class="star">✦</span>
+      <span>Structured Problem Solving</span>
+      <span class="star">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== ABOUT ====================== -->
+<section class="about" id="about">
+  <div class="about__grid">
+    <div class="about__label">01 — Profile</div>
+    <div class="about__body reveal-up">
+      I’m drawn to the part of work where ambiguity lives — where a survey of <em>450&nbsp;respondents</em> becomes a pricing decision, where a <em>scrappy MVP</em> earns an <span class="highlight">85% retention rate</span>, where a forum invitation becomes a team of sixteen across fourteen universities. My toolkit is half spreadsheet, half story.
+    </div>
+    <aside class="about__side reveal-up">
+      <div class="stat">
+        <span class="stat__num">450<span style="font-size:.5em;">+</span></span>
+        <span class="stat__lbl">Survey responses analysed for product positioning</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">27<span style="font-size:.5em;">k+</span></span>
+        <span class="stat__lbl">NTD revenue generated by 0→1 fragrance launch</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">14</span>
+        <span class="stat__lbl">Universities convened at AI &amp; entrepreneurship forum</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">2<sup style="font-size:.5em;">nd</sup></span>
+        <span class="stat__lbl">Place among national campus ambassadors, Seed Talent</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Section header for work -->
+<div class="sec-header">
+  <span>02 — Selected Work · 2024 → 2026</span>
+  <span>Scroll &nbsp;→&nbsp; horizontal</span>
+</div>
+
+<!-- ====================== WORK (HORIZONTAL SCROLL) ====================== -->
+<section class="work" id="work">
+  <div class="work__sticky">
+    <div class="work__head">
+      <span id="work-counter">01 / 05</span>
+      <div class="progress">
+        <span>Progress</span>
+        <span class="bar"><i id="work-bar"></i></span>
+      </div>
+      <span id="work-name">IGNITE&nbsp;X</span>
+    </div>
+
+    <div class="work__viewport">
+      <div class="work__track" id="work-track">
+
+        <!-- Intro -->
+        <article class="work__panel intro">
+          <div>
+            <h3>Five chapters of <em>turning&nbsp;0&nbsp;into&nbsp;1.</em></h3>
+            <p>From fragrance bottles to medical devices, dance studios to AI forums — five projects where research, storytelling and execution met a measurable outcome.</p>
+          </div>
+        </article>
+
+        <!-- 01 IgniteX -->
+        <article class="work__panel work__panel--01">
+          <span class="panel__num">Project 01 / 05</span>
+          <span class="panel__year">Feb — Jun 2025 · 5 mo</span>
+          <div class="panel__main">
+            <div class="panel__client">IgniteX</div>
+            <h2 class="panel__title">Bottling a <em>category</em> from scratch.</h2>
+            <p class="panel__story">As Product Manager I led a fragrance line from blank slate to retail — analysing four hundred and fifty survey responses to lock in positioning &amp; price, sourcing the supply chain, and shipping four SKUs into the hands of real customers.</p>
+            <div class="panel__role">Role · Product Manager (0→1)</div>
+            <div class="panel__metrics">
+              <div class="panel__metric"><strong>4</strong><span>Products launched</span></div>
+              <div class="panel__metric"><strong>450+</strong><span>Survey responses</span></div>
+              <div class="panel__metric"><strong>27k</strong><span>NTD revenue</span></div>
+            </div>
+          </div>
+          <div class="panel__side">
+            <div class="panel__hero">04<span class="small">SKU</span></div>
+            <div class="panel__hero-label">Sourcing · Pricing · GTM</div>
+          </div>
+        </article>
+
+        <!-- 02 ITSeed -->
+        <article class="work__panel work__panel--02">
+          <span class="panel__num">Project 02 / 05</span>
+          <span class="panel__year">Aug 2025 — Present</span>
+          <div class="panel__main">
+            <div class="panel__client">ITSeed Training Program · 資訊種子</div>
+            <h2 class="panel__title">Validating a <em>dance market</em> nobody had served.</h2>
+            <p class="panel__story">Wrote the problem statements, ran user interviews, and designed a conversion flow that earned an eighty-five-percent retention rate — confirming an under-served segment in Taiwan’s dance vertical was, in fact, real demand.</p>
+            <div class="panel__role">Role · Project Member · Product Discovery</div>
+            <div class="panel__metrics">
+              <div class="panel__metric"><strong>85%</strong><span>MVP retention rate</span></div>
+              <div class="panel__metric"><strong>1</strong><span>New segment validated</span></div>
+              <div class="panel__metric"><strong>10</strong><span>Months &amp; counting</span></div>
+            </div>
+          </div>
+          <div class="panel__side">
+            <div class="panel__hero">85<span class="small">%</span></div>
+            <div class="panel__hero-label">MVP Retention Rate</div>
+          </div>
+        </article>
+
+        <!-- 03 Seed Talent -->
+        <article class="work__panel work__panel--03">
+          <span class="panel__num">Project 03 / 05</span>
+          <span class="panel__year">Dec 2024 — Mar 2025 · 4 mo</span>
+          <div class="panel__main">
+            <div class="panel__client">Seed Talent Programme</div>
+            <h2 class="panel__title">A <em>brand voice</em> the campus could not scroll past.</h2>
+            <p class="panel__story">Scripted &amp; filmed short-form video, designed visual assets, and tuned distribution between Dcard and Instagram by audience behaviour — converting awareness into sign-ups and finishing as runner-up among every campus ambassador in the cohort.</p>
+            <div class="panel__role">Role · Campus Ambassador · Content Lead</div>
+            <div class="panel__metrics">
+              <div class="panel__metric"><strong>2nd</strong><span>National ranking</span></div>
+              <div class="panel__metric"><strong>2</strong><span>Channels owned</span></div>
+              <div class="panel__metric"><strong>↑</strong><span>Sign-up conversion</span></div>
+            </div>
+          </div>
+          <div class="panel__side">
+            <div class="panel__hero">2<span class="small">nd</span></div>
+            <div class="panel__hero-label">National Ambassador Ranking</div>
+          </div>
+        </article>
+
+        <!-- 04 FJU Forum -->
+        <article class="work__panel work__panel--04">
+          <span class="panel__num">Project 04 / 05</span>
+          <span class="panel__year">Jan — Jun 2025 · 6 mo</span>
+          <div class="panel__main">
+            <div class="panel__client">FJU Innovation &amp; Entrepreneurship Club</div>
+            <h2 class="panel__title">Convening <em>fourteen universities</em> in one room.</h2>
+            <p class="panel__story">As chief organiser of a cross-campus forum on AI &amp; entrepreneurship, I led a sixteen-person multi-school team, secured speakers, and ran logistics that landed a ninety-five-percent satisfaction rate from the audience.</p>
+            <div class="panel__role">Role · Vice President &amp; Chief Organiser</div>
+            <div class="panel__metrics">
+              <div class="panel__metric"><strong>14</strong><span>Universities</span></div>
+              <div class="panel__metric"><strong>16</strong><span>Cross-school team</span></div>
+              <div class="panel__metric"><strong>95%</strong><span>Satisfaction rate</span></div>
+            </div>
+          </div>
+          <div class="panel__side">
+            <div class="panel__hero">14<span class="small">U</span></div>
+            <div class="panel__hero-label">Universities Convened</div>
+          </div>
+        </article>
+
+        <!-- 05 Onyx -->
+        <article class="work__panel work__panel--05">
+          <span class="panel__num">Project 05 / 05</span>
+          <span class="panel__year">Oct 2024 — Mar 2025 · 6 mo</span>
+          <div class="panel__main">
+            <div class="panel__client">Onyx Healthcare Inc.</div>
+            <h2 class="panel__title">Three vital signs, <em>one device</em>, one strategy.</h2>
+            <p class="panel__story">Embedded with Onyx’s STP cohort to simulate a multi-functional device that integrates blood pressure, ECG and SpO₂. Ran competitor analysis and re-positioned the concept around clinical differentiators that hadn’t been claimed in the market.</p>
+            <div class="panel__role">Role · Business Project Intern</div>
+            <div class="panel__metrics">
+              <div class="panel__metric"><strong>3-in-1</strong><span>BP · ECG · SpO₂</span></div>
+              <div class="panel__metric"><strong>1</strong><span>Positioning thesis</span></div>
+              <div class="panel__metric"><strong>STP</strong><span>Corporate cohort</span></div>
+            </div>
+          </div>
+          <div class="panel__side">
+            <div class="panel__hero">3<span class="small">×1</span></div>
+            <div class="panel__hero-label">Vitals Integrated</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== EXPERIENCE INDEX ====================== -->
+<section class="experience" id="experience">
+  <div class="experience__inner">
+    <h2 class="experience__title reveal-up">A complete <em>index</em><br/>of the work.</h2>
+
+    <ol class="exp-list">
+      <li class="exp-row">
+        <span class="exp-num">01</span>
+        <span class="exp-year">2026 · ongoing</span>
+        <span class="exp-org">XChange</span>
+        <span class="exp-role">PM mentee — Taipei</span>
+        <span class="exp-arrow">↗</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-num">02</span>
+        <span class="exp-year">2025 · ongoing</span>
+        <span class="exp-org">ITSeed Training Program</span>
+        <span class="exp-role">Project member — dance market MVP</span>
+        <span class="exp-arrow">↗</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-num">03</span>
+        <span class="exp-year">2025 · ongoing</span>
+        <span class="exp-org">SinoPac Bank · 永豐銀行</span>
+        <span class="exp-role">Campus Ambassador</span>
+        <span class="exp-arrow">↗</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-num">04</span>
+        <span class="exp-year">2025 · 5 mo</span>
+        <span class="exp-org">IgniteX</span>
+        <span class="exp-role">Product Manager — fragrance 0→1</span>
+        <span class="exp-arrow">↗</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-num">05</span>
+        <span class="exp-year">2025 · 6 mo</span>
+        <span class="exp-org">FJU Innovation &amp; Entrepreneurship Club</span>
+        <span class="exp-role">Vice President — cross-campus forum</span>
+        <span class="exp-arrow">↗</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-num">06</span>
+        <span class="exp-year">2024 — 25 · 4 mo</span>
+        <span class="exp-org">Seed Talent Programme</span>
+        <span class="exp-role">Campus Ambassador — content &amp; growth</span>
+        <span class="exp-arrow">↗</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-num">07</span>
+        <span class="exp-year">2024 — 25 · 6 mo</span>
+        <span class="exp-org">Onyx Healthcare Inc.</span>
+        <span class="exp-role">Business Project Intern</span>
+        <span class="exp-arrow">↗</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-num">08</span>
+        <span class="exp-year">2024 · 4 mo</span>
+        <span class="exp-org">Fu Jen Business Analysis Club</span>
+        <span class="exp-role">Project member — MECE &amp; case work</span>
+        <span class="exp-arrow">↗</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-num">09</span>
+        <span class="exp-year">2024 · 5 mo</span>
+        <span class="exp-org">Fu Jen Finance Lab</span>
+        <span class="exp-role">Business Development Officer</span>
+        <span class="exp-arrow">↗</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-num">10</span>
+        <span class="exp-year">2023 — 24 · 5 mo</span>
+        <span class="exp-org">Ministry of Education · 教育部</span>
+        <span class="exp-role">Online Tutor — mathematics</span>
+        <span class="exp-arrow">↗</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====================== TOOLKIT ====================== -->
+<section class="toolkit">
+  <div class="toolkit__inner">
+    <div class="tool-block reveal-up">
+      <h4>Top Skills</h4>
+      <ul class="tool-list">
+        <li><em>Product Development</em></li>
+        <li><em>User Experience Research</em></li>
+        <li><em>Structured Problem Solving</em></li>
+        <li>Market Validation &amp; MVP Design</li>
+        <li>Pricing &amp; Positioning</li>
+      </ul>
+    </div>
+    <div class="tool-block reveal-up">
+      <h4>Tools &amp; Methods</h4>
+      <ul class="tool-list">
+        <li>MECE · Hypothesis-driven analysis</li>
+        <li>Excel pivot tables &amp; survey ops</li>
+        <li>User interviews &amp; surveys</li>
+        <li>Conversion-flow design</li>
+        <li>Content production · Dcard / IG</li>
+      </ul>
+    </div>
+    <div class="reveal-up">
+      <h4 style="font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); border-top: 1px solid var(--ink); padding-top: 14px; margin: 0 0 24px;">Honor &amp; Award</h4>
+      <div class="award-card">
+        <span class="ribbon">★ &nbsp; Recognition</span>
+        <div class="name">Problem Solvethon<br/>Global Challenge</div>
+        <div class="meta">Cross-disciplinary · Structured Problem Solving</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== EDUCATION ====================== -->
+<section class="edu">
+  <div class="edu__inner">
+    <div class="edu__lbl">Education</div>
+    <div class="edu__main">
+      <em>Fu Jen Catholic University</em><br/>
+      Bachelor of Business Administration
+    </div>
+    <div class="edu__year">Sep 2023 — May 2027<br/>輔仁大學 · 企業管理學系</div>
+  </div>
+</section>
+
+<!-- ====================== CONTACT ====================== -->
+<section class="cta" id="contact">
+  <div class="cta__inner">
+    <div class="cta__eyebrow">
+      <span class="dot"></span>
+      <span>Available for Summer ’26 internships &amp; PM rotations</span>
+    </div>
+    <h2 class="cta__big">
+      Let’s build<br/>
+      the next <em><a href="mailto:shine9324578ya@gmail.com">0&nbsp;→&nbsp;1</a></em><br/>
+      together.
+    </h2>
+    <div class="cta__grid">
+      <div class="cta__col">
+        <h5>Email</h5>
+        <a href="mailto:shine9324578ya@gmail.com">shine9324578ya<br/>@gmail.com</a>
+      </div>
+      <div class="cta__col">
+        <h5>LinkedIn</h5>
+        <a href="https://www.linkedin.com/in/annie-shih10" target="_blank" rel="noopener">linkedin.com/in/<br/>annie-shih10</a>
+      </div>
+      <div class="cta__col">
+        <h5>Based</h5>
+        <p>New Taipei City<br/>Taiwan</p>
+      </div>
+      <div class="cta__col">
+        <h5>Now</h5>
+        <p>PM mentee<br/>@ XChange</p>
+      </div>
+    </div>
+    <div class="cta__bottom">
+      <span>© 2026 Annie Shih · Designed in New Taipei</span>
+      <span>Built with care · Last updated <span id="updated">May 2026</span></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ---------- Custom cursor ---------- */
+  (function () {
+    const cursor = document.getElementById("cursor");
+    if (!cursor) return;
+    let x = window.innerWidth / 2, y = window.innerHeight / 2;
+    let tx = x, ty = y;
+    document.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; });
+    function loop() {
+      x += (tx - x) * 0.22;
+      y += (ty - y) * 0.22;
+      cursor.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    const hoverables = document.querySelectorAll("a, button, .role-tag, .exp-row");
+    hoverables.forEach(el => {
+      el.addEventListener("mouseenter", () => cursor.classList.add("is-hover"));
+      el.addEventListener("mouseleave", () => cursor.classList.remove("is-hover"));
+    });
+  })();
+
+  /* ---------- Live clock (Taipei) ---------- */
+  (function () {
+    const el = document.getElementById("clock");
+    if (!el) return;
+    function tick() {
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Taipei",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      });
+      el.textContent = fmt.format(now);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  /* ---------- Reveal on scroll ---------- */
+  (function () {
+    const els = document.querySelectorAll(".reveal-up");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    els.forEach((el) => io.observe(el));
+  })();
+
+  /* ---------- Horizontal scroll for Selected Work ---------- */
+  (function () {
+    const work = document.getElementById("work");
+    const track = document.getElementById("work-track");
+    const bar = document.getElementById("work-bar");
+    const counter = document.getElementById("work-counter");
+    const nameEl = document.getElementById("work-name");
+    if (!work || !track || window.matchMedia("(max-width: 980px)").matches) return;
+
+    const panels = track.querySelectorAll(".work__panel");
+    const projectMeta = [
+      { num: "00 / 05", name: "INTRO" },
+      { num: "01 / 05", name: "IGNITE X" },
+      { num: "02 / 05", name: "ITSEED" },
+      { num: "03 / 05", name: "SEED TALENT" },
+      { num: "04 / 05", name: "FJU FORUM" },
+      { num: "05 / 05", name: "ONYX HEALTHCARE" },
+    ];
+
+    function update() {
+      const rect = work.getBoundingClientRect();
+      const total = work.offsetHeight - window.innerHeight;
+      const progress = Math.max(0, Math.min(1, -rect.top / total));
+      const maxX = track.scrollWidth - window.innerWidth;
+      track.style.transform = `translate3d(${-progress * maxX}px, 0, 0)`;
+
+      bar.style.transform = `scaleX(${progress})`;
+
+      // Determine current panel
+      const idx = Math.min(panels.length - 1, Math.floor(progress * panels.length));
+      const meta = projectMeta[idx] || projectMeta[0];
+      counter.textContent = meta.num;
+      nameEl.textContent = meta.name;
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
+
+  /* ---------- Smooth scroll for anchor links ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener("click", (e) => {
+      const id = a.getAttribute("href").slice(1);
+      const target = document.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
